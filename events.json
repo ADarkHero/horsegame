@@ -1,0 +1,59 @@
+[
+  {
+    "id": 0,
+    "name": "cool hat",
+    "description": "You found a cool hat! It makes you look more intimedating.",
+	"function": "raiseValue('strong', 10)",
+	"rarity": 50
+  },
+  {
+    "id": 1,
+    "name": "library",
+    "description": "You red a really good book at the library recently. Something about rose shaped pens.",
+	"function": "raiseValue('smart', 20)",
+	"rarity": 30
+  },
+  {
+    "id": 2,
+    "name": "convention",
+    "description": "You went to a vtuber convention. All your favorites were there!",
+	"function": "raiseValue('kind', 20)",
+	"rarity": 30
+  },
+  {
+    "id": 3,
+    "name": "coin",
+    "description": "You found a highly valuable golden coin. It has a high value.",
+	"function": "raiseValue('horsedollars', 40)",
+	"rarity": 100
+  },
+  {
+    "id": 4,
+    "name": "horsegame",
+    "description": "You played the hit 2026 video game 'Horse game' with your cute little friends.",
+	"function": "raiseValue('kind', 20)",
+	"rarity": 50
+  },
+  {
+    "id": 5,
+    "name": "pokedex",
+    "description": "You looked at your Pokedex. Sadly there was no entry fitting the skeleton you're facing.",
+	"function": "raiseValue('dex', 20)",
+	"rarity": 70
+  },
+  {
+    "id": 100,
+    "name": "common",
+    "description": "You rolled a common special event. It's kinda lame but not as lame as your opponent!",
+	"function": "raiseValue('green', 20)",
+	"rarity": 1
+  }
+  ,
+  {
+    "id": 69,
+    "name": "sub",
+    "description": "You gifted a sub to ADarkHero. What a kind soul you are.",
+	"function": "raiseValue('kind', 5)",
+	"rarity": 1
+  }
+]

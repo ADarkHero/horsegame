@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "name": "cool knife",
+    "description": "Every good indie protagonist needs one of those. (=130 weaponmod)",
+	"img": "img/items/cool_knife.png",
+	"function": "setValue('weaponmod', 130)",
+	"rarity": 50
+  },
+  {
+    "id": 1,
+    "name": "tons of grass",
+    "description": "Food for days! (+60 green)",
+	"img": "img/items/grass.png",
+	"function": "raiseValue('green', 60)",
+	"rarity": 1
+  },
+  {
+    "id": 2,
+    "name": "arcane hat",
+    "description": "Makes you vewwy smarts. (+60 smart)",
+	"img": "img/items/arcane_hat.png",
+	"function": "raiseValue('smart', 60)",
+	"rarity": 80
+  }
+]

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta
+      name="author"
+      content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
+    />
+    <meta name="generator" content="Astro v5.13.2" />
+    <title>Horsegame</title>
+    <link
+      rel="canonical"
+      href="https://getbootstrap.com/docs/5.3/examples/jumbotron/"
+    />
+    <script src="js/color-modes.js"></script>
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/main.css" rel="stylesheet" />
+    <meta name="theme-color" content="#712cf9" />
+  </head>
+  <body>
+    <main>
+        <div class="mt-3 row align-items-md-stretch">
+          <div class="col-md-4 col-sm-12">
+            <div class="p-4 text-bg-dark rounded-3">
+              <img src="img/skeleton.png"></img>
+			  <table class="table">
+				  <tbody>
+					<tr>
+					  <td>SP (skeleton points)</td>
+					  <td id="sp">11000</td>
+					</tr>
+					<tr>
+					  <td>Potential damage</td>
+					  <td id="potentialDamage">0</td>
+					</tr>
+					<tr>
+					  <td>Turn (resets on death)</td>
+					  <td id="turn">0</td>
+					</tr>
+				  </tbody>
+				</table>
+			  
+			  <h2>Battle Log</h2>
+				<textarea id="battleLog" name="battleLog" rows="15">
+				</textarea>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-12">
+            <div class="p-4 bg-body-tertiary border rounded-3">
+				<h2>Actions</h2>
+				<div class="d-grid gap-4">
+				  <button class="btn btn-danger" type="button" onclick="attack();endTurn()">Attack (<span id="damage">0</span> dmg)</button>
+				  <button class="btn btn-primary" type="button" onclick="raiseValue('strong', roll3D20());endTurn()">Horse weightlifting (+Strong)</button>
+				  <button class="btn btn-primary" onclick="raiseValue('kind', roll3D20());endTurn()" type="button">Soup kitchen volunteer (+Kind)</button>
+				  <button class="btn btn-primary" onclick="raiseValue('smart', roll3D20());endTurn()" type="button">Work on PhD thesis (+Smart)</button>
+				  <button class="btn btn-primary" onclick="raiseValue('dex', roll3D20());endTurn()" type="button">Snooker (+Dex)</button>
+				  <button class="btn btn-primary" onclick="raiseValue('green', roll3D20());endTurn()" type="button">Eat grass (+Green)</button>
+				  <button class="btn btn-primary" onclick="gambling();endTurn()" type="button">Human Gambling (+/-H$)</button>
+				  <button class="btn btn-success" type="button" id="shopbutton"data-bs-toggle="modal" data-bs-target="#shop">Shopping spree</button>
+				</div>
+            </div>
+			<div class="mt-5 p-4 bg-body-tertiary border rounded-3 fade-in hidden" id="achievementContainer">
+				<b>Achievement unlocked</b>:<br>
+				=> <span id="achievement">Started the game!</span>
+            </div>
+          </div>
+		  <div class="col-md-4 col-sm-12">
+            <div class="p-4 text-bg-dark rounded-3">
+			  <img src="img/horse.png"></img>
+              <table class="table">
+				  <tbody>
+					<tr>
+					  <td>HP (horsepower)</td>
+					  <td id="horsepower">0</td>
+					</tr>
+					<tr>
+					  <td>Horse lifes</td>
+					  <td id="lifes">3</td>
+					</tr>
+					<tr>
+					  <td></td>
+					  <td></td>
+					</tr>
+					<tr>
+					  <td>Strong</td>
+					  <td id="strong">0</td>
+					</tr>
+					<tr>
+					  <td>Kind</td>
+					  <td id="kind">0</td>
+					</tr>
+					<tr>
+					  <td>Smart</td>
+					  <td id="smart">0</td>
+					</tr>
+					<tr>
+					  <td>Dex</td>
+					  <td id="dex">0</td>
+					</tr>
+					<tr>
+					  <td>Green</td>
+					  <td id="green">0</td>
+					</tr>
+					<tr>
+					  <td>Weapon modifier</td>
+					  <td id="weaponmod">100</td>
+					</tr>
+					<tr>
+					  <td></td>
+					  <td></td>
+					</tr>
+					<tr>
+					  <td>Horse Dollars (H$)</td>
+					  <td id="horsedollars">0</td>
+					</tr>
+				  </tbody>
+				</table>
+            </div>
+          </div>
+		  
+			<div class="modal" id="shop" tabindex="-1">
+			  <div class="modal-dialog">
+				<div class="modal-content">
+				  <div class="modal-header">
+					<h5 class="modal-title">Shop</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				  </div>
+				  <div class="modal-body">
+					<div class="row">
+						<div id="item1" class="col-md-4 col-sm-12">
+							<div class="card">
+							  <img id="item1img" src="..." class="card-img-top" alt="...">
+							  <div class="card-body">
+								<h5 id="item1name" class="card-title">Item name</h5>
+								<p id="item1description" class="card-text">Item text</p>
+								<a onclick="buyItem('item1');endTurn()" class="btn btn-primary" data-bs-dismiss="modal" data-bs-target="#shop">Buy (10 H$)</a>
+							  </div>
+							</div>
+						</div>
+						<div id="item2" class="col-md-4 col-sm-12">
+							<div class="card">
+							  <img id="item2img" src="..." class="card-img-top" alt="...">
+							  <div class="card-body">
+								<h5 id="item2name" class="card-title">Item name</h5>
+								<p id="item2description" class="card-text">Item text</p>
+								<a onclick="buyItem('item2');endTurn()" class="btn btn-primary" data-bs-dismiss="modal" data-bs-target="#shop">Buy (10 H$)</a>
+							  </div>
+							</div>
+						</div>
+						<div id="item3" class="col-md-4 col-sm-12">
+							<div class="card">
+							  <img id="item3img" src="..." class="card-img-top" alt="...">
+							  <div class="card-body">
+								<h5 id="item3name" class="card-title">Item name</h5>
+								<p id="item3description" class="card-text">Item text</p>
+								<a onclick="buyItem('item3');endTurn()" class="btn btn-primary" data-bs-dismiss="modal" data-bs-target="#shop">Buy (10 H$)</a>
+							  </div>
+							</div>
+						</div>
+					</div>
+					<div class="row mt-3">
+						<div id="item1" class="col-sm-12">
+							All items reroll, if you buy one!
+						</div>
+					</div>
+				  </div>
+				  <div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close without buying (doesn't waste your turn)</button>
+				  </div>
+				</div>
+			  </div>
+			</div>
+        </div>
+      </div>
+    </main>
+    <script
+      src="js/bootstrap.bundle.min.js"
+      class="astro-vvvwv3sm"
+    ></script>
+	<script src="js/main.js"></script>
+  </body>
+</html>

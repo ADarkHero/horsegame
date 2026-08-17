@@ -1,0 +1,31 @@
+body{
+	overflow-x: clip;
+}
+
+img{
+	max-width: 80%;
+	max-height: 250px;
+	display: flex;
+	justify-content: center;
+	margin:auto;
+}
+
+textarea{
+	width: 100%;
+}
+
+
+.hidden {
+  opacity: 0; /* Initially hidden */
+}
+.fade-in {
+    animation: fadeIn 15s ease-in;
+}
+
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
