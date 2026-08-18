@@ -5,7 +5,7 @@
     "description": "Every good indie protagonist needs one of those. (=130 weaponmod)",
 	"img": "img/items/cool_knife.png",
 	"function": "setValue('weaponmod', 130)",
-	"rarity": 50
+	"rarity": 30
   },
   {
     "id": 1,
@@ -21,6 +21,70 @@
     "description": "Makes you vewwy smarts. (+60 smart)",
 	"img": "img/items/arcane_hat.png",
 	"function": "raiseValue('smart', 60)",
-	"rarity": 80
+	"rarity": 50
+  },
+  {
+    "id": 3,
+    "name": "ikea shark",
+    "description": "Your favorite little plush friend. (+60 kind)",
+	"img": "img/items/ikea_shark.png",
+	"function": "raiseValue('kind', 60)",
+	"rarity": 10
+  },
+  {
+    "id": 4,
+    "name": "pikmin 1, 2 and 3",
+    "description": "Pikmin new play control for the Wii. (+40 dex; 20 green)",
+	"img": "img/items/pikmin_123.png",
+	"function": "raiseValue('dex', 40);raiseValue('green', 20)",
+	"rarity": 40
+  },
+  {
+    "id": 5,
+    "name": "zombie plant",
+    "description": "Rare as heck little friend. (+1 horse lifes)",
+	"img": "img/items/zombie_plant.png",
+	"function": "raiseValue('lifes', 1)",
+	"rarity": 90
+  },
+  {
+    "id": 6,
+    "name": "10 dollar coin",
+    "description": "Only ten dollars! (+10 horse dollars)",
+	"img": "img/items/10_dollar_coin.png",
+	"function": "raiseValue('horsedollars', 10)",
+	"rarity": 25
+  },
+  {
+    "id": 7,
+    "name": "grn hair clr",
+    "description": "You're green now (imagine, that your horse is green)! (+6D20 green)",
+	"img": "img/items/grn_hair_clr.png",
+	"function": "raiseValue('green', roll6D20())",
+	"rarity": 35
+  },
+  {
+    "id": 8,
+    "name": "gacha drink",
+    "description": "Will you pull a SSR??? (no, you won't) (+D20 to all stats)",
+	"img": "img/items/gacha_drink.png",
+	"function": "raiseValue('strong', rollD20());raiseValue('kind', rollD20());raiseValue('smart', rollD20());raiseValue('dex', rollD20());raiseValue('green', rollD20())",
+	"rarity": 15
+  },
+  {
+    "id": 9,
+    "name": "dex energy",
+    "description": "The only energy item I was allowed to consume as a kid. (+60 dex)",
+	"img": "img/items/dex_energy.png",
+	"function": "raiseValue('dex', 60)",
+	"rarity": 25
+  },
+  {
+    "id": 10,
+    "name": "carrot potion",
+    "description": "Carrot shaped and tasty! (+20 hp)",
+	"img": "img/items/carrot_potion.png",
+	"function": "raiseValue('horsepower', 20)",
+	"rarity": 25
   }
 ]

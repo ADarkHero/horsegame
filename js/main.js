@@ -55,6 +55,11 @@ function roll3D20(){
 	rand = rollD20() + rollD20() + rollD20();
 	return rand;
 }
+function roll6D20(){
+	var rand;
+	rand = rollD20() + rollD20() + rollD20() + rollD20() + rollD20() + rollD20();
+	return rand;
+}
 
 
 function setValue(name, val){
@@ -69,7 +74,7 @@ function setValue(name, val){
 		case "potentialDamage": //Don't log  potential skeleton damage
 			break;
 		default:
-			log("Your " + name + " was set to " + val + ".");
+			log("Your " + name + " was/were set to " + val + ".");
 	}
 }
 
@@ -89,8 +94,7 @@ function raiseValue(name, val){
 	
 	if(val !== 0){
 		switch(name){
-			case "turn":
-				log("A new turn started...");
+			case "turn": //log nothing for turn starts (unneccessary)
 				break;
 			case "lifes":
 				if(val > 0){
@@ -106,6 +110,14 @@ function raiseValue(name, val){
 				}
 				else{
 					log("💥 You took " + val*-1 + " damage.");
+				}
+				break;
+			case "horsedollars":
+				if(val > 0){
+					log("🪙 You earned " + val + " horsedollars.");
+				}
+				else{
+					log("🪙 You spent " + val*-1 + " horsedollars.");
 				}
 				break;
 			case "sp":
@@ -214,7 +226,9 @@ function randomEvent(){
 		filteredRandom = Math.floor(Math.random() * filtered.length);
 		
 		log(filtered[filteredRandom]["description"]);
-		eval(filtered[filteredRandom]["function"]);
+		//Support for multiple functions
+		const functions = filtered[filteredRandom]["function"].split(";");
+		functions.forEach((element) => eval(element));
 	}
 }
 
@@ -236,7 +250,9 @@ function buyItem(id){
 	raiseValue('horsedollars', -10);
 	const filtered = items.filter(item => item.name === document.getElementById(id + 'name').innerHTML);
 	
-	eval(filtered[0]["function"]);
+	//Support for multiple functions
+	const functions = filtered[0]["function"].split(";");
+	functions.forEach((element) => eval(element));
 	
 	//Roll new items
 	randomShop('item1');

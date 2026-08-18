@@ -24,8 +24,8 @@
     "id": 3,
     "name": "coin",
     "description": "You found a highly valuable golden coin. It has a high value.",
-	"function": "raiseValue('horsedollars', 40)",
-	"rarity": 100
+	"function": "raiseValue('horsedollars', 100)",
+	"rarity": 90
   },
   {
     "id": 4,
@@ -39,21 +39,41 @@
     "name": "pokedex",
     "description": "You looked at your Pokedex. Sadly there was no entry fitting the skeleton you're facing.",
 	"function": "raiseValue('dex', 20)",
-	"rarity": 70
+	"rarity": 60
   },
   {
-    "id": 100,
+    "id": 6,
     "name": "common",
     "description": "You rolled a common special event. It's kinda lame but not as lame as your opponent!",
 	"function": "raiseValue('green', 20)",
 	"rarity": 1
-  }
-  ,
+  },
   {
-    "id": 69,
+    "id": 7,
     "name": "sub",
     "description": "You gifted a sub to ADarkHero. What a kind soul you are.",
 	"function": "raiseValue('kind', 5)",
-	"rarity": 1
+	"rarity": 69
+  },
+  {
+    "id": 8,
+    "name": "gamblingshark",
+    "description": "You wanted to go gambling but bought one little plush friend instead. :)",
+	"function": "raiseValue('horsedollars', -10);raiseValue('kind', 60)",
+	"rarity": 35
+  },
+  {
+    "id": 9,
+    "name": "secretariat",
+    "description": "You were reborn as the famous racehorse Secretariat in another world!",
+	"function": "setValue('horsepower', 50);raiseValue('lifes', 1)",
+	"rarity": 80
+  },
+  {
+    "id": 10,
+    "name": "pickle",
+    "description": "You found a pickle on your burger. You ordered it without pickles. Your day is ruined.",
+	"function": "raiseValue('horsepower', -1);raiseValue('green', 30)",
+	"rarity": 15
   }
 ]
